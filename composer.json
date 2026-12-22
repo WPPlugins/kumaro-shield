@@ -1,0 +1,39 @@
+{
+    "name": "kumaro/shield",
+    "description": "Kumaro Shield — lightweight, modular WordPress security foundation.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3"
+    },
+    "require-dev": {
+        "php-stubs/wordpress-stubs": "^6.0",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^9.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kumaro\\Shield\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kumaro\\Shield\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress",
+        "lint": "php bin/lint.php",
+        "check": [
+            "composer validate --strict",
+            "@lint",
+            "@test",
+            "@analyse"
+        ]
+    },
+    "minimum-stability": "stable"
+}
